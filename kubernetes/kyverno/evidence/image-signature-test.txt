@@ -1,0 +1,21 @@
+Project: FinServ Secure Kubernetes Platform
+
+Security Control: Cosign Image Signature Enforcement
+Tool: Kyverno ImageValidatingPolicy
+Namespace: dev
+
+Test 1: Signed Image
+Image: rizamohamed456/secure-nginx
+Digest: cec89e571b7f9b79ef49f0f6fb1872cff4a96bb612a5d177af0c8d494e61c446
+Result: ACCEPTED
+Pod Status: Running
+
+Test 2: Unsigned Image
+Image: rizamohamed456/secure-nginx:unsigned-test
+Digest: fce2b71d84902b403d4049ba71a7d04131a6f22e9d3229bca6bbd9e9bb367b3e
+Result: REJECTED
+Reason: No signatures found
+
+Conclusion:
+Kyverno successfully verified the trusted Cosign-signed
+image and rejected the unsigned image.
