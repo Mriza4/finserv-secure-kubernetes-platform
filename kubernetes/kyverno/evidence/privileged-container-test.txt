@@ -1,0 +1,19 @@
+Project: FinServ Secure Kubernetes Platform
+
+Security Control: Kyverno Admission Control
+Policy: disallow-privileged-containers
+Namespace: dev
+Policy Status: READY
+
+Test:
+Attempted to create an Nginx Pod with privileged: true.
+
+Result:
+REQUEST DENIED
+
+Error:
+Privileged containers are not allowed in the dev namespace.
+
+Conclusion:
+Kyverno successfully enforced the policy and prevented
+the creation of a privileged container.
