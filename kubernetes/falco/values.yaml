@@ -1,0 +1,17 @@
+driver:
+  enabled: true
+  kind: modern_ebpf
+
+  modernEbpf:
+    leastPrivileged: false
+    sysfsMount: true
+    bufSizePreset: 4
+    cpusForEachBuffer: 2
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1024Mi

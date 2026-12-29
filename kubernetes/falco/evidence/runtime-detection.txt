@@ -1,0 +1,32 @@
+Project: FinServ Secure Kubernetes Platform
+
+Security Control: Runtime Threat Detection
+Tool: Falco
+Version: 0.45.2
+Driver: Modern eBPF
+
+Test Scenario:
+Interactive shell execution inside a Kubernetes container.
+
+Test Container:
+Name: payments-client
+Namespace: payments
+Image: busybox:1.36
+User UID: 1000
+
+Detection Result: PASS
+
+Falco Alert:
+A shell was spawned in a container with an attached terminal.
+
+Detected Event: execve
+Detected Process: sh
+Executable: /bin/sh
+Parent Process: containerd-shim
+
+Security Outcome:
+Falco successfully monitored system calls using
+the modern eBPF probe and detected interactive
+shell execution inside the payments container.
+
+The test confirms runtime event detection.
