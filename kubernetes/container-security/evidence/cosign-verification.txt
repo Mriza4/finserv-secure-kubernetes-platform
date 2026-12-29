@@ -1,0 +1,11 @@
+Project: FinServ Secure Kubernetes Platform
+
+Image: docker.io/rizamohamed456/secure-nginx:v1
+Digest: sha256:cec89e571b7f9b79ef49f0f6fb1872cff4a96bb612a5d177af0c8d494e61c446
+
+Security validation:
+- Image scanned using Trivy.
+- Zero HIGH and CRITICAL findings in the final scan.
+- Image configured to run as non-root user 101.
+- Image signed using Cosign.
+- Signature successfully verified using the Cosign public key.

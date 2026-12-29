@@ -1,0 +1,39 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-nginx-client-egress
+  namespace: payments
+spec:
+  podSelector:
+    matchLabels:
+      run: nginx-test-client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: secure-nginx
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-nginx-client-ingress
+  namespace: payments
+spec:
+  podSelector:
+    matchLabels:
+      app: secure-nginx
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              run: nginx-test-client
+      ports:
+        - protocol: TCP
+          port: 8080

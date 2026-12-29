@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-payments-client-egress
+  namespace: payments
+spec:
+  podSelector:
+    matchLabels:
+      app: payments-client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: payments-test
+      ports:
+        - protocol: TCP
+          port: 8080
