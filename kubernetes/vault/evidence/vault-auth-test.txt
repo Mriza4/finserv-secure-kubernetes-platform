@@ -1,0 +1,30 @@
+Project: FinServ Secure Kubernetes Platform
+
+Security Control: Vault Kubernetes Authentication
+Namespace: payments
+ServiceAccount: finserv-app
+Vault Role: finserv-app
+Vault Policy: finserv-app
+JWT Audience: vault
+Token TTL: 1 hour
+
+Test Results:
+
+1. Vault DNS Resolution: PASS
+2. Vault Service Connectivity: PASS
+3. Kubernetes JWT Authentication: PASS
+4. Read Secret Permission: PASS
+5. Write Secret Permission: DENIED AS EXPECTED
+
+Secret Path:
+secret/finserv/demo
+
+Security Outcome:
+The application successfully authenticated to Vault using
+its Kubernetes ServiceAccount JWT.
+
+The application could read the authorized test secret.
+Unauthorized secret write operations were denied.
+
+No Vault tokens, unseal keys, or secret values are stored
+in this evidence file.
